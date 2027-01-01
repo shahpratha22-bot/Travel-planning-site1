@@ -1,0 +1,1306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobeTrotter | Travel Planner</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #e8752a;
+    --dark: #242a35;
+    --light: #f7f8fc;
+    --muted: #818898;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    background: #202633;
+    color: white;
+    padding: 28px 18px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    margin: 0 0 38px 10px;
+}
+
+.logo span {
+    color: #f18b4b;
+}
+
+.nav-title {
+    font-size: 11px;
+    color: #929baa;
+    margin: 22px 12px 12px;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 15px;
+    color: #c5cbd5;
+    text-decoration: none;
+    border-radius: 10px;
+    margin: 5px 0;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: #e8752a;
+    color: white;
+}
+
+.nav-link i {
+    width: 19px;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    padding: 30px 38px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h2 {
+    font-size: 23px;
+}
+
+.topbar p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #ffe0cb;
+    color: #d66a26;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 255px;
+    border-radius: 20px;
+    padding: 35px;
+    color: white;
+    background:
+      linear-gradient(90deg, rgba(20,30,40,.85), rgba(20,30,40,.15)),
+      url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400')
+      center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: 31px;
+    max-width: 520px;
+    line-height: 1.4;
+}
+
+.hero p {
+    font-size: 13px;
+    margin: 12px 0 22px;
+}
+
+.btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 19px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #c85c1a;
+    transform: translateY(-2px);
+}
+
+.btn-light {
+    background: white;
+    color: var(--primary);
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.03);
+}
+
+.stat-card i {
+    font-size: 21px;
+    color: var(--primary);
+    margin-bottom: 13px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* SECTION */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0 18px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+}
+
+.section-heading a {
+    font-size: 12px;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+/* DESTINATION CARDS */
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.destination-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+    transition: .3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-5px);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.destination-info {
+    padding: 16px;
+}
+
+.destination-info h3 {
+    font-size: 15px;
+}
+
+.destination-info p {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 5px 0 12px;
+}
+
+.destination-info button {
+    width: 100%;
+}
+
+/* PAGE CONTENT */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.03);
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e3e6ed;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* TRIP LIST */
+
+.trip-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.trip-card {
+    background: white;
+    padding: 20px;
+    border-radius: 13px;
+    border-left: 4px solid var(--primary);
+}
+
+.trip-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.trip-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 6px 0;
+}
+
+.trip-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.small-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #fff0e6;
+    color: #d66a26;
+    font-size: 11px;
+}
+
+/* BUDGET */
+
+.budget-total {
+    font-size: 32px;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.budget-progress {
+    height: 10px;
+    background: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.budget-progress div {
+    height: 100%;
+    background: var(--primary);
+}
+
+/* ITINERARY */
+
+.day-card {
+    padding: 18px;
+    background: #fff8f3;
+    border-radius: 10px;
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+/* PROFILE */
+
+.profile-box {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.profile-big {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #ffe0cb;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    color: var(--primary);
+}
+
+/* MOBILE */
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--dark);
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 15px 0;
+}
+
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .destination-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .3s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px 15px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .topbar h2 {
+        font-size: 18px;
+    }
+
+    .topbar {
+        gap: 12px;
+    }
+
+    .profile span {
+        display: none;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 23px;
+    }
+
+    .destination-grid,
+    .trip-list,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+    <div class="logo">Globe<span>Trotter.</span></div>
+
+    <div class="nav-title">MENU</div>
+
+    <a class="nav-link active" data-page="dashboard">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+
+    <a class="nav-link" data-page="create">
+        <i class="fa-solid fa-plus"></i> Create Trip
+    </a>
+
+    <a class="nav-link" data-page="trips">
+        <i class="fa-solid fa-suitcase"></i> My Trips
+    </a>
+
+    <a class="nav-link" data-page="explore">
+        <i class="fa-solid fa-compass"></i> Explore
+    </a>
+
+    <a class="nav-link" data-page="itinerary">
+        <i class="fa-solid fa-calendar-days"></i> Itinerary
+    </a>
+
+    <a class="nav-link" data-page="budget">
+        <i class="fa-solid fa-wallet"></i> Budget Planner
+    </a>
+
+    <a class="nav-link" data-page="shared">
+        <i class="fa-solid fa-users"></i> Shared Trips
+    </a>
+
+    <div class="nav-title">ACCOUNT</div>
+
+    <a class="nav-link" data-page="profile">
+        <i class="fa-solid fa-user"></i> My Profile
+    </a>
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+<header class="topbar">
+    <div style="display:flex;align-items:center;gap:15px">
+        <button class="menu-toggle" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div>
+            <h2 id="pageTitle">Dashboard</h2>
+            <p>Plan your next unforgettable journey.</p>
+        </div>
+    </div>
+
+    <div class="profile">
+        <div class="avatar">GT</div>
+        <span id="topName">Traveller</span>
+    </div>
+</header>
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+    <div class="hero">
+        <h1>Explore The World, One Adventure At A Time!</h1>
+        <p>Collect moments, not things. Start planning your next adventure today.</p>
+        <button class="btn btn-light" onclick="showPage('create')">
+            <i class="fa-solid fa-plus"></i> Plan Your Trip
+        </button>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <i class="fa-solid fa-suitcase-rolling"></i>
+            <h2 id="totalTrips">0</h2>
+            <p>Total Trips</p>
+        </div>
+        <div class="stat-card">
+            <i class="fa-solid fa-location-dot"></i>
+            <h2 id="totalPlaces">0</h2>
+            <p>Destinations</p>
+        </div>
+        <div class="stat-card">
+            <i class="fa-solid fa-wallet"></i>
+            <h2 id="totalBudget">₹0</h2>
+            <p>Planned Budget</p>
+        </div>
+        <div class="stat-card">
+            <i class="fa-solid fa-calendar-check"></i>
+            <h2 id="upcomingTrips">0</h2>
+            <p>Upcoming Trips</p>
+        </div>
+    </div>
+
+    <div class="section-heading">
+        <h2>Popular Destinations</h2>
+        <a onclick="showPage('explore')">Explore All →</a>
+    </div>
+
+    <div class="destination-grid">
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=600" alt="Italy">
+            <div class="destination-info">
+                <h3>Italy</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Europe</p>
+                <button class="btn" onclick="chooseDestination('Italy')">Plan Trip</button>
+            </div>
+        </div>
+
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600" alt="Bali">
+            <div class="destination-info">
+                <h3>Bali</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Indonesia</p>
+                <button class="btn" onclick="chooseDestination('Bali')">Plan Trip</button>
+            </div>
+        </div>
+
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600" alt="Dubai">
+            <div class="destination-info">
+                <h3>Dubai</h3>
+                <p><i class="fa-solid fa-location-dot"></i> UAE</p>
+                <button class="btn" onclick="chooseDestination('Dubai')">Plan Trip</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-heading">
+        <h2>Recent Trips</h2>
+        <a onclick="showPage('trips')">View All →</a>
+    </div>
+
+    <div class="trip-list" id="recentTrips"></div>
+
+</section>
+
+<!-- CREATE TRIP -->
+
+<section class="page" id="create">
+    <div class="panel">
+        <h2><i class="fa-solid fa-plane" style="color:#e8752a"></i> Create Your Dream Trip</h2>
+
+        <form id="tripForm">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Trip Name</label>
+                    <input id="tripName" placeholder="e.g. European Dream" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Destination</label>
+                    <input id="destination" placeholder="Enter destination" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Departure Date</label>
+                    <input type="date" id="startDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Return Date</label>
+                    <input type="date" id="endDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Number of Travellers</label>
+                    <input type="number" id="travellers" min="1" value="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Estimated Budget (₹)</label>
+                    <input type="number" id="budget" min="0" placeholder="Enter budget" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Travel Type</label>
+                    <select id="travelType">
+                        <option>Adventure</option>
+                        <option>Family</option>
+                        <option>Solo</option>
+                        <option>Honeymoon</option>
+                        <option>Friends</option>
+                        <option>Business</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Transportation</label>
+                    <select id="transport">
+                        <option>Flight</option>
+                        <option>Train</option>
+                        <option>Car</option>
+                        <option>Bus</option>
+                        <option>Cruise</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button class="btn" type="submit">
+                <i class="fa-solid fa-check"></i> Save My Trip
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- MY TRIPS -->
+
+<section class="page" id="trips">
+    <div class="section-heading">
+        <h2>My Travel Plans</h2>
+        <button class="btn" onclick="showPage('create')">+ Add New Trip</button>
+    </div>
+    <div class="trip-list" id="allTrips"></div>
+</section>
+
+<!-- EXPLORE -->
+
+<section class="page" id="explore">
+    <div class="panel">
+        <h2>Discover Amazing Destinations 🌍</h2>
+        <div class="form-group">
+            <input id="searchDestination" placeholder="Search destinations..." oninput="searchPlaces()">
+        </div>
+    </div>
+
+    <div class="destination-grid" id="exploreGrid">
+
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600" alt="Paris">
+            <div class="destination-info">
+                <h3>Paris</h3><p>France • Europe</p>
+                <button class="btn" onclick="chooseDestination('Paris')">Plan Trip</button>
+            </div>
+        </div>
+
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600" alt="Tokyo">
+            <div class="destination-info">
+                <h3>Tokyo</h3><p>Japan • Asia</p>
+                <button class="btn" onclick="chooseDestination('Tokyo')">Plan Trip</button>
+            </div>
+        </div>
+
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=600" alt="Bali">
+            <div class="destination-info">
+                <h3>Bali</h3><p>Indonesia • Asia</p>
+                <button class="btn" onclick="chooseDestination('Bali')">Plan Trip</button>
+            </div>
+        </div>
+
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600" alt="Dubai">
+            <div class="destination-info">
+                <h3>Dubai</h3><p>UAE • Middle East</p>
+                <button class="btn" onclick="chooseDestination('Dubai')">Plan Trip</button>
+            </div>
+        </div>
+
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600" alt="Switzerland">
+            <div class="destination-info">
+                <h3>Switzerland</h3><p>Europe</p>
+                <button class="btn" onclick="chooseDestination('Switzerland')">Plan Trip</button>
+            </div>
+        </div>
+
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600" alt="India">
+            <div class="destination-info">
+                <h3>India</h3><p>Asia</p>
+                <button class="btn" onclick="chooseDestination('India')">Plan Trip</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ITINERARY -->
+
+<section class="page" id="itinerary">
+    <div class="panel">
+        <h2><i class="fa-solid fa-calendar-days"></i> Daily Travel Itinerary</h2>
+        <div class="form-group">
+            <label>Select Trip</label>
+            <select id="itineraryTrip" onchange="loadItinerary()"></select>
+        </div>
+
+        <form id="activityForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Day / Date</label>
+                    <input id="activityDay" placeholder="Day 1 - Monday" required>
+                </div>
+                <div class="form-group">
+                    <label>Activity</label>
+                    <input id="activityName" placeholder="Visit Eiffel Tower" required>
+                </div>
+                <div class="form-group">
+                    <label>Time</label>
+                    <input type="time" id="activityTime">
+                </div>
+                <div class="form-group">
+                    <label>Estimated Cost (₹)</label>
+                    <input type="number" id="activityCost" min="0" value="0">
+                </div>
+            </div>
+            <button class="btn" type="submit">+ Add Activity</button>
+        </form>
+
+        <div id="itineraryList"></div>
+    </div>
+</section>
+
+<!-- BUDGET -->
+
+<section class="page" id="budget">
+    <div class="panel">
+        <h2><i class="fa-solid fa-wallet"></i> Travel Budget Planner</h2>
+
+        <div class="form-group">
+            <label>Select Trip</label>
+            <select id="budgetTrip" onchange="loadBudget()"></select>
+        </div>
+
+        <p>Estimated Trip Budget</p>
+        <div class="budget-total" id="budgetAmount">₹0</div>
+
+        <div class="budget-progress">
+            <div id="budgetBar" style="width:0%"></div>
+        </div>
+
+        <p id="budgetStatus" class="empty">Add expenses to track your budget.</p>
+
+        <div class="form-grid" style="margin-top:20px">
+            <div class="form-group">
+                <label>Expense Category</label>
+                <select id="expenseCategory">
+                    <option>Transportation</option>
+                    <option>Accommodation</option>
+                    <option>Food</option>
+                    <option>Activities</option>
+                    <option>Shopping</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Expense Amount (₹)</label>
+                <input type="number" id="expenseAmount" min="1" required>
+            </div>
+        </div>
+
+        <button class="btn" onclick="addExpense()">Add Expense</button>
+        <div id="expenseList" style="margin-top:20px"></div>
+    </div>
+</section>
+
+<!-- SHARED TRIPS -->
+
+<section class="page" id="shared">
+    <div class="panel">
+        <h2><i class="fa-solid fa-users"></i> Shared Travel Plans</h2>
+        <p class="empty">Share your travel plans with friends and family.</p>
+        <div id="sharedList"></div>
+        <p style="font-size:11px;color:#818898;margin-top:15px">
+            Sharing currently uses your device's share feature or a copied trip summary.
+        </p>
+    </div>
+</section>
+
+<!-- PROFILE -->
+
+<section class="page" id="profile">
+    <div class="panel">
+        <h2>My Profile</h2>
+
+        <div class="profile-box">
+            <div class="profile-big"><i class="fa-solid fa-user"></i></div>
+            <div>
+                <h3 id="profileName">Traveller</h3>
+                <p class="empty">GlobeTrotter Member</p>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input id="userName" placeholder="Your name">
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input id="userEmail" type="email" placeholder="Your email">
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input id="userPhone" type="tel" placeholder="Your phone number">
+        </div>
+
+        <div class="form-group">
+            <label>Travel Interests</label>
+            <select id="userInterest">
+                <option>Adventure</option>
+                <option>Nature</option>
+                <option>Culture and History</option>
+                <option>Food and Lifestyle</option>
+                <option>Luxury Travel</option>
+            </select>
+        </div>
+
+        <button class="btn" onclick="saveProfile()">Save Profile</button>
+    </div>
+</section>
+
+<footer style="text-align:center;padding:30px;color:#929baa;font-size:11px">
+    © 2027 GlobeTrotter. Collect Moments, Not Things. 🌍
+</footer>
+
+</main>
+</div>
+
+<script>
+
+// STORAGE
+
+let trips = JSON.parse(localStorage.getItem("globeTrips")) || [];
+let activities = JSON.parse(localStorage.getItem("globeActivities")) || {};
+let expenses = JSON.parse(localStorage.getItem("globeExpenses")) || {};
+let profile = JSON.parse(localStorage.getItem("globeProfile")) || {};
+
+let selectedTrip = null;
+
+function saveData() {
+    localStorage.setItem("globeTrips", JSON.stringify(trips));
+    localStorage.setItem("globeActivities", JSON.stringify(activities));
+    localStorage.setItem("globeExpenses", JSON.stringify(expenses));
+}
+
+// NAVIGATION
+
+function showPage(page) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.toggle("active", link.dataset.page === page);
+    });
+
+    const titles = {
+        dashboard: "Dashboard",
+        create: "Create Trip",
+        trips: "My Trips",
+        explore: "Explore Destinations",
+        itinerary: "Itinerary Planner",
+        budget: "Budget Planner",
+        shared: "Shared Trips",
+        profile: "My Profile"
+    };
+
+    document.getElementById("pageTitle").textContent = titles[page];
+    document.getElementById("sidebar").classList.remove("open");
+
+    renderAll();
+}
+
+document.querySelectorAll(".nav-link").forEach(link => {
+    link.addEventListener("click", () => showPage(link.dataset.page));
+});
+
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+// CREATE TRIP
+
+document.getElementById("tripForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const start = document.getElementById("startDate").value;
+    const end = document.getElementById("endDate").value;
+
+    if (end < start) {
+        alert("Return date cannot be before departure date.");
+        return;
+    }
+
+    const trip = {
+        id: Date.now(),
+        name: document.getElementById("tripName").value,
+        destination: document.getElementById("destination").value,
+        start,
+        end,
+        travellers: document.getElementById("travellers").value,
+        budget: Number(document.getElementById("budget").value),
+        type: document.getElementById("travelType").value,
+        transport: document.getElementById("transport").value
+    };
+
+    trips.push(trip);
+    saveData();
+
+    this.reset();
+    alert("Your trip has been created successfully!");
+    showPage("trips");
+});
+
+// DESTINATION TO CREATE TRIP
+
+function chooseDestination(place) {
+    showPage("create");
+    document.getElementById("destination").value = place;
+    document.getElementById("tripName").value = place + " Adventure";
+}
+
+// DISPLAY TRIPS
+
+function renderTrips() {
+    const container = document.getElementById("allTrips");
+    const recent = document.getElementById("recentTrips");
+
+    const html = trips.map(t => `
+        <div class="trip-card">
+            <h3><i class="fa-solid fa-location-dot" style="color:#e8752a"></i> ${escapeHTML(t.name)}</h3>
+            <p>📍 ${escapeHTML(t.destination)}</p>
+            <p>📅 ${escapeHTML(t.start)} to ${escapeHTML(t.end)}</p>
+            <p>👥 ${escapeHTML(t.travellers)} Travellers</p>
+            <p>💰 ₹${Number(t.budget).toLocaleString("en-IN")}</p>
+            <p>✈️ ${escapeHTML(t.transport)} | ${escapeHTML(t.type)}</p>
+            <div class="trip-actions">
+                <button class="small-btn" onclick="shareTrip(${t.id})">Share</button>
+                <button class="small-btn" onclick="deleteTrip(${t.id})">Delete</button>
+            </div>
+        </div>
+    `).join("");
+
+    container.innerHTML = html || '<p class="empty">No trips yet. Create your first adventure!</p>';
+    recent.innerHTML = trips.slice(-2).reverse().map(t => `
+        <div class="trip-card">
+            <h3>${escapeHTML(t.name)}</h3>
+            <p>📍 ${escapeHTML(t.destination)}</p>
+            <p>📅 ${escapeHTML(t.start)}</p>
+        </div>
+    `).join("") || '<p class="empty">Your recent trips will appear here.</p>';
+
+    updateStats();
+}
+
+function deleteTrip(id) {
+    if (!confirm("Are you sure you want to delete this trip?")) return;
+
+    trips = trips.filter(t => t.id !== id);
+    delete activities[id];
+    delete expenses[id];
+
+    saveData();
+    renderAll();
+}
+
+function updateStats() {
+    document.getElementById("totalTrips").textContent = trips.length;
+    document.getElementById("totalPlaces").textContent =
+        new Set(trips.map(t => t.destination.toLowerCase())).size;
+
+    document.getElementById("totalBudget").textContent =
+        "₹" + trips.reduce((sum,t) => sum + Number(t.budget),0).toLocaleString("en-IN");
+
+    document.getElementById("upcomingTrips").textContent =
+        trips.filter(t => t.start >= new Date().toISOString().slice(0,10)).length;
+}
+
+// TRIP DROPDOWNS
+
+function updateDropdowns() {
+    ["itineraryTrip","budgetTrip"].forEach(id => {
+        const select = document.getElementById(id);
+        const old = select.value;
+
+        select.innerHTML = '<option value="">Select a trip</option>' +
+            trips.map(t => `<option value="${t.id}">${escapeHTML(t.name)}</option>`).join("");
+
+        if (trips.some(t => String(t.id) === old)) select.value = old;
+    });
+}
+
+// ITINERARY
+
+document.getElementById("activityForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const id = document.getElementById("itineraryTrip").value;
+
+    if (!id) {
+        alert("Please select a trip first.");
+        return;
+    }
+
+    if (!activities[id]) activities[id] = [];
+
+    activities[id].push({
+        day: document.getElementById("activityDay").value,
+        name: document.getElementById("activityName").value,
+        time: document.getElementById("activityTime").value,
+        cost: Number(document.getElementById("activityCost").value)
+    });
+
+    saveData();
+    this.reset();
+    loadItinerary();
+});
+
+function loadItinerary() {
+    const id = document.getElementById("itineraryTrip").value;
+    const list = document.getElementById("itineraryList");
+
+    list.innerHTML = (activities[id] || []).map((a,i) => `
+        <div class="day-card">
+            <strong>${escapeHTML(a.day)}</strong>
+            <p>${escapeHTML(a.name)}</p>
+            <p>🕒 ${escapeHTML(a.time || "Time not specified")} | ₹${a.cost}</p>
+            <button class="small-btn" onclick="deleteActivity('${id}',${i})">Delete</button>
+        </div>
+    `).join("") || '<p class="empty">No activities added yet.</p>';
+}
+
+function deleteActivity(id,index) {
+    activities[id].splice(index,1);
+    saveData();
+    loadItinerary();
+}
+
+// BUDGET
+
+function addExpense() {
+    const id = document.getElementById("budgetTrip").value;
+    const amount = Number(document.getElementById("expenseAmount").value);
+
+    if (!id || amount <= 0) {
+        alert("Select a trip and enter a valid expense.");
+        return;
+    }
+
+    if (!expenses[id]) expenses[id] = [];
+
+    expenses[id].push({
+        category: document.getElementById("expenseCategory").value,
+        amount
+    });
+
+    document.getElementById("expenseAmount").value = "";
+    saveData();
+    loadBudget();
+}
+
+function loadBudget() {
+    const id = document.getElementById("budgetTrip").value;
+    const trip = trips.find(t => String(t.id) === id);
+
+    const budget = trip ? Number(trip.budget) : 0;
+    const items = expenses[id] || [];
+    const spent = items.reduce((sum,e) => sum + e.amount,0);
+    const percent = budget ? spent / budget * 100 : 0;
+
+    document.getElementById("budgetAmount").textContent =
+        "₹" + budget.toLocaleString("en-IN");
+
+    document.getElementById("budgetBar").style.width =
+        Math.min(percent,100) + "%";
+
+    document.getElementById("budgetStatus").textContent =
+        "Spent: ₹" + spent.toLocaleString("en-IN") +
+        " | Remaining: ₹" + (budget-spent).toLocaleString("en-IN");
+
+    document.getElementById("expenseList").innerHTML =
+        items.map((e,i) => `
+            <div class="day-card">
+                ${escapeHTML(e.category)} — ₹${e.amount.toLocaleString("en-IN")}
+                <button class="small-btn" onclick="deleteExpense('${id}',${i})">Delete</button>
+            </div>
+        `).join("") || '<p class="empty">No expenses recorded.</p>';
+}
+
+function deleteExpense(id,index) {
+    expenses[id].splice(index,1);
+    saveData();
+    loadBudget();
+}
+
+// SHARE
+
+async function shareTrip(id) {
+    const t = trips.find(x => x.id === id);
+    if (!t) return;
+
+    const summary = `My GlobeTrotter Trip\n${t.name}\nDestination: ${t.destination}\nDates: ${t.start} to ${t.end}\nTravellers: ${t.travellers}\nBudget: ₹${t.budget}`;
+
+    try {
+        if (navigator.share) {
+            await navigator.share({title:t.name,text:summary});
+        } else {
+            await navigator.clipboard.writeText(summary);
+            alert("Trip details copied!");
+        }
+    } catch (error) {
+        if (error.name !== "AbortError") alert("Unable to share this trip.");
+    }
+}
+
+// PROFILE
+
+function saveProfile() {
+    profile = {
+        name: document.getElementById("userName").value,
+        email: document.getElementById("userEmail").value,
+        phone: document.getElementById("userPhone").value,
+        interest: document.getElementById("userInterest").value
+    };
+
+    localStorage.setItem("globeProfile", JSON.stringify(profile));
+    updateProfile();
+    alert("Profile saved successfully!");
+}
+
+function updateProfile() {
+    document.getElementById("userName").value = profile.name || "";
+    document.getElementById("userEmail").value = profile.email || "";
+    document.getElementById("userPhone").value = profile.phone || "";
+
+    if (profile.interest) {
+        document.getElementById("userInterest").value = profile.interest;
+    }
+
+    const name = profile.name || "Traveller";
+    document.getElementById("profileName").textContent = name;
+    document.getElementById("topName").textContent = name;
+}
+
+// SEARCH DESTINATIONS
+
+function searchPlaces() {
+    const query = document.getElementById("searchDestination").value.toLowerCase();
+
+    document.querySelectorAll("#exploreGrid .destination-card").forEach(card => {
+        card.style.display = card.textContent.toLowerCase().includes(query)
+            ? "" : "none";
+    });
+}
+
+// SHARED PAGE
+
+function renderShared() {
+    document.getElementById("sharedList").innerHTML =
+        trips.map(t => `
+            <div class="day-card">
+                <strong>${escapeHTML(t.name)}</strong>
+                <p>${escapeHTML(t.destination)}</p>
+                <button class="small-btn" onclick="shareTrip(${t.id})">Share Trip</button>
+            </div>
+        `).join("") || '<p class="empty">Create a trip to share it with others.</p>';
+}
+
+// BASIC HTML ESCAPING
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;",
+        '"':"&quot;", "'":"&#39;"
+    })[char]);
+}
+
+// RENDER
+
+function renderAll() {
+    renderTrips();
+    updateDropdowns();
+    loadItinerary();
+    loadBudget();
+    renderShared();
+    updateProfile();
+}
+
+renderAll();
+
+</script>
+
+</body>
+</html>
